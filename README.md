@@ -33,6 +33,6 @@ Changes are accepted only through pull requests. Run `npm run check` before open
 
 The deployment target is a dedicated Vercel project serving `docs.linkout.space`. Repository changes do not mutate that project or DNS.
 
-## Dependency advisory still open
+## Dependency checks
 
-The current Docusaurus/SVGR dependency tree includes `deepmerge@4.3.1`. GHSA-gcqx-w48m-w2h4 has no patched upstream release. Five low-severity npm audit records refer to this one advisory and its parent packages. `npm run check:deps` intentionally continues to fail until the dependency can be patched or removed; its audit threshold has not been relaxed. Do not feed untrusted configuration objects into this build pipeline.
+Run `npm run check:deps` for the current registry report. It checks the pinned dependency tree and fails when npm reports vulnerabilities; the audit threshold is not relaxed. Review advisory details before replacing overrides or downgrading Docusaurus. Keep untrusted configuration objects out of the build pipeline.
